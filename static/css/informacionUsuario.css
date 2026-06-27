@@ -1,0 +1,404 @@
+/* CONFIGURACIÓN GLOBAL DE PANTALLA  */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: hsl(220, 17%, 10%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    background: linear-gradient(to bottom, #000000 0%, #ba181b 100%);
+    padding: 18px 0;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.btn-atras {
+    background: linear-gradient(to bottom, hwb(0 2% 17%) 0%, hsl(0, 89%, 15%) 100%);
+    color: hsl(0, 0%, 100%);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+    border: 1px solid hsl(0, 94%, 13%);
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.btn-atras:hover {
+    transform: scale(1.05);
+}
+
+.title-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.title-container h1 {
+    color: white;
+    font-size: 26px;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1.5px;
+}
+
+/* ===== CONTENEDOR DE PANTALLA COMPLETA ===== */
+.pantalla-completa-container {
+    width: 100%;
+    flex: 1;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.panel-usuario-full {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px #221919e8;
+    width: 100%; 
+    max-width: 100%; 
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== ENCABEZADO DE PERFIL (IZQUIERDA - DERECHA) ===== */
+.perfil-encabezado-dinamico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.entrada-nombre-grupo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.entrada-nombre-grupo input {
+    font-size: 32px;
+    font-weight: 800;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    outline: none;
+    width: 500px;
+    font-family: system-ui, sans-serif;
+}
+
+.icono-lapiz-principal {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.icono-lapiz-principal:hover {
+    opacity: 1;
+}
+
+.selector-cargo-grupo select {
+    font-size: 18px;
+    color: #e53e3e;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    outline: none;
+    margin-top: 6px;
+}
+
+/* Bloque de imágenes superior derecho */
+.bloque-visual-perfil {
+    display: flex;
+    align-items: center;
+}
+
+.vaso-decorativo-fx {
+    height: 120px;
+    width: auto;
+    margin-right: -15px;
+    z-index: 2;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.marco-avatar-circular {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.marco-avatar-circular img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.linea-separadora-soft {
+    border: 0;
+    height: 1px;
+    background-color: #e2e8f0;
+    margin: 25px 0;
+}
+
+/* FORMULARIO ORDENADO EN FILAS ANCHAS */
+.formulario-filas-anchas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fila-formulario {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+}
+
+.metadato-etiqueta {
+    display: flex;
+    align-items: center;
+    width: 250px; 
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.metadato-etiqueta img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.metadato-etiqueta label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.modulo-input-expandido {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-grow: 1; 
+}
+
+.fila-formulario input, 
+.fila-formulario select {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 15px;
+    padding: 0 45px 0 16px;
+    color: #1e293b;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.fila-formulario input:focus, 
+.fila-formulario select:focus {
+    border-color: #ba181b;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(186, 24, 27, 0.1);
+}
+
+.lapiz-interior-input {
+    position: absolute;
+    right: 16px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.lapiz-interior-input:hover {
+    opacity: 1;
+}
+
+/* Campo Fecha y la Ilustración de Botellas Inferiores */
+.bloque-fecha-fija {
+    font-size: 15px;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    border-radius: 8px;
+    color: #475569;
+}
+
+.nodo-posicionamiento {
+    position: relative;
+}
+
+.alineacion-ingreso-decoracion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.botellas-flotantes-derecha {
+    height: 75px;
+    width: auto;
+    object-fit: contain;
+    margin-top: -20px;
+}
+
+/*  BARRA INFERIOR DE ACCIONES  */
+.barra-acciones-inferior {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 25px;
+}
+
+.btn-guardar-cambios-full {
+    padding: 0 45px;
+    height: 46px;
+    border: 1px solid #4a0002;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #e53e3e 0%, #660003 100%);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(186, 24, 27, 0.25);
+    transition: all 0.2s;
+}
+
+.btn-guardar-cambios-full:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(186, 24, 27, 0.35);
+}
+
+/*  MODALES DEL SISTEMA  */
+.overlay-modal-sistema {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.caja-modal-alerta {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid #cbd5e1;
+}
+
+.banner-modal-rojo {
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.banner-modal-rojo h2 {
+    color: white;
+    font-size: 19px;
+    font-family: 'Impact', sans-serif;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.emoji-alerta {
+    font-size: 18px;
+}
+
+.contenido-modal-cuerpo {
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.contenido-modal-cuerpo p {
+    font-size: 16px;
+    color: #0f172a;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.grupo-botones-modal {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.btn-modal-secundario {
+    background: linear-gradient(180deg, #ffffff, #94a3b8);
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 10px 26px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-modal-primario {
+    background: linear-gradient(180deg, #dc2626, #7f1d1d);
+    color: white;
+    border: 1px solid #7f1d1d;
+    border-radius: 6px;
+    padding: 10px 26px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* PANTALLA COMPLETA*/
+.overlay-exito-absoluto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 15000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-exito-absoluto img {
+    max-width: 650px;
+    width: 90%;
+    height: auto;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.3));
+}

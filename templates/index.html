@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>❤️ Coca-Cola ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/login/IconoPagina.png') }}" type="image/x-icon">
+</head>
+<body>
+
+<!-- Contenedor principal que divide la pantalla en dos secciones:
+     una parte visual y una parte para el formulario de acceso. -->
+<div class="container">
+
+    <!-- Sección izquierda con elementos decorativos relacionados
+         con la marca Coca-Cola. -->
+    <div class="left">
+
+        <!-- Logo principal de la empresa. -->
+        <img src="{{ url_for('static', filename='images/login/IconoCocaCola.png') }}" class="logo" alt="Logo Coca-Cola">
+        
+        <!-- Imagen decorativa de una botella de Coca-Cola. -->
+        <img src="{{ url_for('static', filename='images/login/botella.png') }}" class="bottle" alt="Botella Coca-Cola">
+        
+        <!-- Efecto visual de líquido o salpicadura. -->
+        <img src="{{ url_for('static', filename='images/login/gota.png') }}" class="gota" alt="Splash Líquido Coca-Cola">
+    </div>
+
+    <!-- Sección derecha donde se encuentra el formulario de inicio de sesión. -->
+    <div class="right">
+
+        <!-- Caja principal que contiene los elementos del login. -->
+        <div class="login-box">
+
+            <!-- Ícono representativo del usuario. -->
+            <img src="{{ url_for('static', filename='images/login/iconoUsuario.png') }}" class="icon" alt="Usuario">
+
+            <!-- Título del formulario. -->
+            <h2>LOGIN</h2>
+
+            <!-- Formulario encargado de enviar las credenciales
+                 al servidor para validar el acceso. -->
+            <form action="{{ url_for('login') }}" method="POST">
+                
+                <!-- Campo para ingresar el nombre de usuario. -->
+                <label>Usuario</label>
+                <input type="text" name="usuario" placeholder="Ingrese su usuario" required>
+
+                <!-- Campo para ingresar la contraseña. -->
+                <label>Contraseña</label>
+                <input type="password" name="contrasena" placeholder="Ingrese su contraseña" required>
+
+                <!-- Botón para iniciar sesión. -->
+                <button type="submit">LOGIN</button>
+
+            </form>
+
+            <!-- Mensaje de error mostrado únicamente cuando
+                 las credenciales ingresadas son incorrectas. -->
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Imagen decorativa del oso de Coca-Cola. -->
+        <img src="{{ url_for('static', filename='images/login/oso.png') }}" class="oso" alt="Oso Coca-Cola">
+
+    </div>
+
+</div>
+</body>
+</html>

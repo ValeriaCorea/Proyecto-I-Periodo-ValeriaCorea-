@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📃 Agenda de Contactos - Coca-Cola 💕</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agendaContactos.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/login/IconoPagina.png') }}" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Encabezado principal de la aplicación.
+         Contiene el logo, la barra de búsqueda, el menú de opciones
+         y el acceso al perfil del usuario. -->
+    <header class="main-header">
+        <div class="header-content">
+
+            <div class="logo-placeholder">
+                <img src="{{ url_for('static', filename='images/agendaContactos/iconoCocaCola.png') }}" alt="Coca-Cola">
+            </div>
+
+            <!-- Barra utilizada para buscar contactos dentro de la agenda. -->
+            <div class="search-bar" style="position: relative; display: flex; align-items: center;">
+                <span class="icon-placeholder">
+                    <img src="{{ url_for('static', filename='images/agendaContactos/icon_busqueda.png') }}"
+                        alt="Buscar">
+                </span>
+
+                <input type="text" id="inputBuscar" placeholder="Buscar Contacto..." onkeyup="filtrarContactos()">
+
+                <span id="btn-limpiar-busqueda">✕</span>
+            </div>
+
+            <!-- Menú desplegable y acceso al perfil del usuario. -->
+            <div class="header-icons">
+
+                <div class="menu-container">
+                    <div class="menu-icon-placeholder" onclick="toggleMenu(event)" style="cursor: pointer;">
+                        <img src="{{ url_for('static', filename='images/agendaContactos/menu_open.png') }}" alt="Menú">
+                    </div>
+
+                    <div id="dropdownMenu" class="dropdown-content">
+
+                        <div class="dropdown-item" onclick="window.location.href='/reporte';" style="cursor: pointer;">
+                            <span></span>Reporte
+                        </div>
+
+                        <div class="dropdown-item btn-logout" onclick="window.location.href='/';"
+                            style="cursor: pointer;">
+                            <span></span> Cerrar Sesión
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="profile-icon-placeholder" onclick="window.location.href='/editar_usuario';"
+                    style="cursor: pointer;">
+                    <img src="{{ url_for('static', filename='images/agendaContactos/icon_UsuarioRojo.png') }}"
+                        alt="Usuario">
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Contenedor principal donde se muestra toda la información
+         y funcionalidades de la agenda de contactos. -->
+    <main class="container">
+
+        <!-- Sección superior con el título de la agenda y el botón
+             para registrar un nuevo contacto. -->
+        <section class="top-section">
+
+            <div class="title-group">
+                <div class="title-icon-placeholder">
+                    <img src="{{ url_for('static', filename='images/agendaContactos/icon_agenda.png') }}"
+                        alt="Icono Agenda">
+                </div>
+
+                <div>
+                    <h1>Agenda de Contactos</h1>
+                    <p>Gestiona y organiza los Contactos de la empresa Coca-Cola</p>
+                </div>
+            </div>
+
+            <button class="btn-new" onclick="abrirPopup()">+ Nuevo Contacto</button>
+
+        </section>
+
+        <!-- Área donde se muestran estadísticas generales
+             y filtros para facilitar la búsqueda de contactos. -->
+        <section class="filters-section">
+
+            <div class="stat-card">
+                <div class="stat-icon-placeholder">
+                    <img src="{{ url_for('static', filename='images/agendaContactos/icon_totalContactos.png') }}"
+                        alt="Icono Total">
+                </div>
+
+                <div class="stat-text">
+                    <small>Total de Contactos</small>
+                    <strong id="contadorTotal">{{ total }}</strong>
+                </div>
+            </div>
+
+            <!-- Filtro para visualizar contactos según su departamento. -->
+            <div class="filter-group">
+
+                <label for="filtroDepartamento">Departamento</label>
+
+                <select id="filtroDepartamento" onchange="filtrarContactos()">
+                    <option value="Todos">Todos</option>
+                    <option value="Ventas">Ventas</option>
+                    <option value="Logistica">Logistica</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Finanzas">Finanzas</option>
+                    <option value="Producción">Producción</option>
+                </select>
+
+            </div>
+
+            <!-- Filtro para visualizar contactos según la sucursal. -->
+            <div class="filter-group">
+
+                <label for="filtroSucursal">Sucursal</label>
+
+                <select id="filtroSucursal" onchange="filtrarContactos()">
+                    <option value="Todos">Todos</option>
+                    <option value="San José">San José</option>
+                    <option value="Guanacaste">Guanacaste</option>
+                    <option value="Cartago">Cartago</option>
+                    <option value="Heredia">Heredia</option>
+                    <option value="Puntarenas">Puntarenas</option>
+                    <option value="Limón">Limón</option>
+                    <option value="Alajuela">Alajuela</option>
+                </select>
+
+            </div>
+
+            <!-- Opción para ordenar los registros de manera alfabética. -->
+            <div class="filters-section">
+                <div class="filter-group filter-ordenar" id="btn-ordenar-alfabetico">
+                    <label>Organizar</label>
+                    <span class="txt-ordenar">Ordenar: A - Z</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Tabla principal donde se muestran todos los contactos
+             registrados en el sistema. -->
+        <section class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Cargo</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Departamento</th>
+                        <th>Sucursal</th>
+                        <th>Favorito</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <!-- Carga dinámica de los contactos almacenados
+                     utilizando la plantilla de Flask. -->
+                <tbody id="tablaContactos">
+
+                    {% for contacto in contactos %}
+                    <tr>
+
+                        <td class="user-cell">
+                            <div class="avatar-placeholder">
+                                <img src="{{ url_for('static', filename='images/agendaContactos/icon_Usuario.png') }}"
+                                    alt="Avatar">
+                            </div>
+                            <span>{{ contacto.nombre }}</span>
+                        </td>
+
+                        <td>{{ contacto.apellido }}</td>
+                        <td>{{ contacto.cargo }}</td>
+
+                        <td class="icon-text-cell">
+                            <img src="{{ url_for('static', filename='images/agendaContactos/llamada.png') }}"
+                                class="cell-inline-icon">
+                            <span>{{ contacto.telefono }}</span>
+                        </td>
+
+                        <td class="icon-text-cell">
+                            <img src="{{ url_for('static', filename='images/agendaContactos/gmail_icon.png') }}"
+                                class="cell-inline-icon">
+
+                            <a href="mailto:{{ contacto.correo }}" class="link-correo">
+                                {{ contacto.correo }}
+                            </a>
+                        </td>
+
+                        <td>{{ contacto.departamento }}</td>
+                        <td>{{ contacto.sucursal }}</td>
+
+                        <!-- Indicador visual para mostrar si el contacto
+                             fue marcado como favorito. -->
+                        <td class="favorito-cell">
+                            {% if contacto.favorito == 'Sí' %}
+                            <span>⭐</span>
+                            {% else %}
+                            <span>❌</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Botones de acciones para editar, eliminar
+                             o visualizar la información del contacto. -->
+                        <td>
+                            <div class="actions">
+                                <img src="{{ url_for('static', filename='images/agendaContactos/icon_editar.png') }}"
+                                    class="action-icon" alt="Editar" style="cursor: pointer;" onclick="
+                                    let fila = this.closest('tr');
+                                    let nombre = fila.cells[0].querySelector('span').innerText;
+                                    let apellido = fila.cells[1].innerText;
+                                    let cargo = fila.cells[2].innerText;
+                                    let telefono = fila.cells[3].querySelector('span').innerText;
+                                    let correo = fila.cells[4].querySelector('a').innerText;
+                                    let depto = fila.cells[5].innerText;
+                                    let sucursal = fila.cells[6].innerText;
+                                    let fav = fila.cells[7].innerText.includes('⭐') ? 'Sí' : 'No';
+        
+                                    abrirModalEditar(nombre, apellido, cargo, telefono, correo, depto, sucursal, fav);
+                                    ">
+
+                                <img src="{{ url_for('static', filename='images/agendaContactos/icon_basura.png') }}"
+                                    class="action-icon" alt="Eliminar" style="cursor: pointer;"
+                                    onclick="abrirModalEliminar('{{ contacto.correo }}')">
+
+                                <img src="{{ url_for('static', filename='images/agendaContactos/icon_ojo.png') }}"
+                                    class="action-icon" alt="Ver" style="cursor: pointer;"
+                                    onclick="window.location.href='/contacto/{{ contacto.correo }}';">
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <!-- Mensaje mostrado cuando no existen contactos registrados. -->
+                    <tr id="filaVacia">
+                        <td colspan="9" class="no-data">
+                            No se encontraron contactos registrados en la base de datos Excel.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Pie de la tabla donde se muestra la cantidad de registros
+             visibles y los controles de paginación. -->
+        <footer class="table-footer"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 15px;">
+            <span id="textoPaginacion">
+                Mostrando 1 a 5 de {{ total }} Contactos
+            </span>
+
+            <div class="paginacion-flechas">
+                <button id="btnPrevPage" onclick="cambiarPagina(-1)"
+                    style="cursor: pointer; padding: 5px 10px;">&lt;</button>
+                <button id="btnNextPage" onclick="cambiarPagina(1)"
+                    style="cursor: pointer; padding: 5px 10px;">&gt;</button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Ventana emergente utilizada para registrar un nuevo contacto.
+     Se muestra cuando el usuario presiona el botón "Nuevo Contacto". -->
+    <div class="overlay" id="overlay">
+        <div class="popup">
+
+            <!-- Encabezado decorativo del formulario de registro. -->
+            <div class="popup-header">
+                <div class="logo-nuevo-contacto">
+                    <img src="{{ url_for('static', filename='images/agregarContactos/icon_nuevoContacto.png') }}"
+                        alt="Nuevo Contacto Script">
+                </div>
+            </div>
+
+            <!-- Formulario para ingresar la información de un nuevo contacto. -->
+            <form id="formContacto" class="formulario">
+
+                <!-- Distribución de los campos en dos columnas para mejorar la organización. -->
+                <div class="form-grid">
+
+                    <!-- Primera columna con información personal básica. -->
+                    <div class="columna">
+
+                        <div class="grupo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Nombre">
+                        </div>
+
+                        <div class="grupo">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" name="apellido" placeholder="Apellido">
+                        </div>
+
+                        <div class="grupo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" placeholder="+506 0000 0000">
+                        </div>
+
+                        <div class="grupo">
+                            <label for="departamento">Departamento</label>
+                            <select id="departamento" name="departamento">
+                                <option value="Ventas">Ventas</option>
+                                <option value="Logistica">Logistica</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finanzas">Finanzas</option>
+                                <option value="Producción">Producción</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Segunda columna con información laboral y de contacto. -->
+                    <div class="columna">
+
+                        <div class="grupo">
+                            <label for="cargo">Cargo</label>
+                            <select id="cargo" name="cargo">
+                                <option value="Gerente de Ventas">Gerente de Ventas</option>
+                                <option value="Ejecutivo de Ventas">Ejecutivo de Ventas</option>
+                                <option value="Jefe de Marketing">Jefe de Marketing</option>
+                                <option value="Diseñador Grafico">Diseñador Grafico</option>
+                                <option value="Analista Financiero">Analista Financiero</option>
+                                <option value="Contador">Contador</option>
+                                <option value="Operador de Planta">Operador de Planta</option>
+                                <option value="Coordinador de Logistica">Coordinador de Logistica</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo">
+                            <label for="correo">Correo</label>
+                            <input type="email" id="correo" name="correo" placeholder="######@gmail.com">
+                        </div>
+
+                        <div class="grupo">
+                            <label for="sucursal">Sucursal</label>
+                            <select id="sucursal" name="sucursal">
+                                <option value="Guanacaste">Guanacaste</option>
+                                <option value="San José">San José</option>
+                                <option value="Cartago">Cartago</option>
+                                <option value="Heredia">Heredia</option>
+                                <option value="Puntarenas">Puntarenas</option>
+                                <option value="Limón">Limón</option>
+                                <option value="Alajuela">Alajuela</option>
+                            </select>
+                        </div>
+
+                        <!-- Opción para marcar el contacto como favorito. -->
+                        <div class="grupo favorito-wrapper">
+                            <label>Favorito</label>
+
+                            <div class="favorito-container">
+                                <input type="checkbox" id="favorito" name="favorito">
+                                <span>Marcar como favorito</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Botones de acción para cancelar o guardar el registro. -->
+                <div class="acciones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarPopup()">Cancelar</button>
+                    <button type="submit" class="btn-guardar">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación visual que aparece cuando una acción
+     se realiza correctamente en el sistema. -->
+    <div id="alertaGuardado" class="notificacion-exito">
+        <img src="{{ url_for('static', filename='images/agregarContactos/accion_completada.png') }}"
+            alt="Guardado correctamente">
+    </div>
+
+    <!-- Ventana de confirmación para eliminar un contacto.
+     Se muestra antes de borrar definitivamente el registro. -->
+    <div id="modalEliminar" class="overlay-eliminar" style="display: none;">
+
+        <div class="tarjeta-eliminar">
+
+            <div class="encabezado-eliminar">
+                <span class="icono-advertencia">⚠️</span>
+                <h2>Confirmar Eliminación</h2>
+            </div>
+
+            <div class="cuerpo-eliminar">
+
+                <p>¿Desea eliminar este contacto?</p>
+
+                <!-- Campo oculto que almacena el correo del contacto seleccionado. -->
+                <input type="hidden" id="correoContactoAEliminar" value="">
+
+                <!-- Botones para confirmar o cancelar la eliminación. -->
+                <div class="botones-eliminar-contenedor">
+                    <button type="button" class="btn-eliminar-cancelar"
+                        onclick="cerrarModalEliminar()">Cancelar</button>
+
+                    <button type="button" id="btnConfirmarEliminar" class="btn-eliminar-confirmar">Eliminar</button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modalEditar" class="overlay-editar-contacto">
+
+        <div class="popup-editar-contacto">
+
+            <div class="encabezado-editar-contacto">
+                <span class="icono-lapiz-editar">✏️</span>
+                <h2>Editar Contacto</h2>
+            </div>
+
+            <form id="formEditarContacto" class="formulario-editar-contacto">
+
+                <input type="hidden" id="editCorreoOriginal" value="">
+
+                <div class="cuadrícula-editar-contacto">
+
+                    <div class="grupo-campo-editar">
+                        <label for="editNombre">Nombre</label>
+                        <input type="text" id="editNombre">
+                    </div>
+
+                    <div class="grupo-campo-editar">
+                        <label for="editApellido">Apellido</label>
+                        <input type="text" id="editApellido">
+                    </div>
+
+                    <div class="grupo-campo-editar">
+                        <label for="editCargo">Cargo</label>
+                        <select id="editCargo">
+                            <option value="Gerente de Ventas">Gerente de Ventas</option>
+                            <option value="Ejecutivo de Ventas">Ejecutivo de Ventas</option>
+                            <option value="Jefe de Marketing">Jefe de Marketing</option>
+                            <option value="Diseñador Gráfico">Diseñador Gráfico</option>
+                            <option value="Analista Financiero">Analista Financiero</option>
+                            <option value="Contador">Contador</option>
+                            <option value="Técnico de Mantenimiento">Técnico de Mantenimiento</option>
+                            <option value="Operador de Planta">Operador de Planta</option>
+                            <option value="Encargado de Bodega">Encargado de Bodega</option>
+                            <option value="Coordinador de Logística">Coordinador de Logística</option>
+                        </select>
+                    </div>
+                    <div class="grupo-campo-editar">
+                        <label for="editTelefono">Teléfono</label>
+                        <input type="text" id="editTelefono" required>
+                    </div>
+
+                    <div class="grupo-campo-editar">
+                        <label for="editCorreo">Correo</label>
+                        <input type="email" id="editCorreo" required>
+                    </div>
+
+                    <div class="grupo-campo-editar">
+                        <label for="editDepartamento">Departamento</label>
+                        <select id="editDepartamento">
+                            <option value="Ventas">Ventas</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finanzas">Finanzas</option>
+                            <option value="Producción">Producción</option>
+                            <option value="logística">logística</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo-editar">
+                        <label for="editSucursal">Sucursal</label>
+                        <select id="editSucursal">
+                            <option value="San José">San José</option>
+                            <option value="Alajuela">Alajuela</option>
+                            <option value="Heredia">Heredia</option>
+                            <option value="Cartago">Cartago</option>
+                            <option value="Guanacaste">Guanacaste</option>
+                            <option value="Puntarenas">Puntarenas</option>
+                            <option value="Limón">Limón</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo-favorito-editar">
+                        <input type="checkbox" id="editFavorito">
+                        <label for="editFavorito">Favorito</label>
+                    </div>
+
+                </div>
+                <div class="botones-acciones-editar"
+                    style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding: 0 15px;">
+                    <button type="button" class="btn-eliminar-cancelar" onclick="cerrarModalEditar()"
+                        style="height: 40px; width: 120px;">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-eliminar-confirmar btn-actualizar-rojo"
+                        style="height: 40px; width: 120px;">
+                        Actualizar
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    </form>
+    </div>
+    </div>
+
+    <!-- Ventana de confirmación que aparece antes de actualizar
+     definitivamente la información de un contacto. -->
+    <div id="modalConfirmarActualizar" class="overlay-eliminar" style="display: none;">
+
+        <div class="tarjeta-eliminar tarjeta-confirmar-actualizacion">
+
+            <div class="encabezado-eliminar encabezado-confirmar-actualizacion">
+                <span class="icono-advertencia">⚠️</span>
+                <h2>Confirmar Actualización</h2>
+            </div>
+
+            <div class="cuerpo-eliminar">
+
+                <p>¿Desea realizar estos cambios?</p>
+
+                <!-- Botones para aceptar o cancelar la actualización. -->
+                <div class="botones-eliminar-contenedor">
+
+                    <button type="button" class="btn-eliminar-cancelar" onclick="cerrarConfirmarActualizar()">
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="btnAceptarActualizar" class="btn-eliminar-confirmar btn-aceptar-rojo">
+                        Aceptar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Archivos JavaScript encargados de la lógica de la agenda,
+     filtros, registros, edición y eliminación de contactos. -->
+    <script src="{{ url_for('static', filename='js/script_agendaContacto.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script_agregarContactos.js') }}"></script>
+
+</body>
+
+</html>

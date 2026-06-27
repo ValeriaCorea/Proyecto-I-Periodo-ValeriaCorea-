@@ -1,0 +1,234 @@
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Ruta relativa para acceder a la imagen dentro de static */
+    background-image: url('../images/detalleContacto/background_CocaCola.png');
+    
+    /* Propiedades para extender la imagen por toda la pantalla de la PC */
+    background-size: cover;         
+    background-position: center;     
+    background-repeat: no-repeat;    
+    background-attachment: fixed;    
+    
+    font-family: 'Arial Rounded MT Bold', 'SF Pro Display', sans-serif;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+}
+.pantalla-completa-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 1. BARRA SUPERIOR (Color Rojo Sólido Corporativo) */
+.barra-superior {
+    background-color: hsl(0, 85%, 31%); 
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 10px solid  hsl(0, 85%, 31%); 
+    box-shadow: 0 4px 15px #2e0101ea; 
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10; }
+
+.btn-atras-rojo {
+    background-color: #cc0000;
+    border: 2px solid #b30000;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    width: 55px;
+    height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-atras-rojo:hover {
+    background-color: #e60000;
+    transform: scale(1.05);
+}
+
+.titulo-central {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mini-vaso {
+    width: 25px;
+    height: auto;
+}
+
+/* 2. TARJETA BLANCA PRINCIPAL (Expandida por toda la pantalla de la PC) */
+.bloque-contenido {
+    width: 95%;
+    max-width: 1650px; 
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    padding: 50px; 
+    box-sizing: border-box;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ENCABEZADO INTERNO (Nombre, Puesto y Avatar) */
+.tarjeta-presentacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.nombre-principal {
+    font-size: 52px; 
+    color: #111111;
+    margin: 0 0 5px 0;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.cargo-subtitulo {
+    font-size: 30px;
+    color: #cc0000; 
+    margin: 0;
+    font-weight: 500;
+}
+
+
+.avatar-circulo {
+    width: 170px;           
+    height: 170px;           
+    border: none;            
+    background: none;        
+    padding: 0;              
+    box-shadow: none;        
+    overflow: hidden;        
+    border-radius: 50%;      
+}
+
+.avatar-circulo img {
+    width: 100%;             
+    height: 100%;            
+    object-fit: cover;       
+    object-position: center; 
+}
+
+
+/* Línea divisoria más gruesa  */
+.linea-separadora {
+    border: 0;
+    height: 5px; 
+    background-color: lab(31.06% 52.85 41.41); 
+    border-radius: 5px; 
+    margin-top: 25px;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+/*FILAS DE DATOS TÉCNICOS (Estiradas horizontalmente) */
+.lista-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+.fila-detalle {
+    display: flex;
+    align-items: center;
+    font-size: 32px; /* Escala perfecta para visualización panorámica en PC */
+    padding: 12px 0;
+    border-bottom: 1px solid #fafafa;
+}
+
+/* 4. ICONOS TÉCNICOS DE DETALLE (Estandarizados y más grandes) */
+.icono-param {
+    width: 48px;            
+    height: 48px;           
+    object-fit: contain;    
+    margin-right: 25px;      
+    display: inline-block;
+    vertical-align: middle;  
+}
+.label-rojo {
+    color: hsl(0, 85%, 31%);
+    font-weight: bold;
+    min-width: 340px; 
+}
+
+.valor-dato {
+    color: #111111;
+    margin-left: 10px;
+}
+
+.sublinea-link {
+    text-decoration: underline;
+    color: #cc0000; 
+}
+
+/* SECCIÓN INFERIOR DE BOTONES */
+.zona-botones-accion {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: auto; 
+    padding-top: 35px;
+    border-top: 1px solid #eeeeee;
+}
+
+.btn-footer-accion {
+    padding: 15px 40px;
+    font-size: 19px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-footer-accion:hover {
+    transform: translateY(-2px);
+}
+
+.btn-modificar {
+    background-color: #f5f5f5;
+    color: #333333;
+    border: 1px solid #cccccc;
+}
+
+.btn-modificar:hover {
+    background-color: #e9e9e9;
+}
+
+.btn-borrar {
+    background-color: #cc0000;
+    color: white;
+}
+
+.btn-borrar:hover {
+    background-color: #b30000;
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👤 Información de Usuario - Coca-Cola 💕</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/informacionUsuario.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/login/IconoPagina.png') }}" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Encabezado principal de la pantalla.
+         Incluye un botón para regresar a la página anterior
+         y el título de la sección. -->
+    <header class="main-header">
+        <div class="header-content">
+            <button class="btn-atras" onclick="window.history.back();">&lt;</button>
+            <div class="title-container">
+                <h1>INFORMACIÓN DE USUARIO</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor principal donde se muestra toda la información
+         editable del usuario. -->
+    <main class="pantalla-completa-container">
+        <div class="panel-usuario-full">
+
+            <!-- Encabezado del perfil.
+                 Aquí se visualiza el nombre, cargo y avatar del usuario. -->
+            <section class="perfil-encabezado-dinamico">
+                <div class="bloque-identidad">
+                    <div class="entrada-nombre-grupo">
+                        <input type="text" id="editNombre" value="Valeria Corea Carmona">
+                        <img src="{{ url_for('static', filename='images/informacionContacto/icon_editar.png') }}"
+                            class="icono-lapiz-principal" alt="Editar">
+                    </div>
+
+                    <!-- Selector para modificar el cargo o puesto laboral. -->
+                    <div class="selector-cargo-grupo">
+                        <select id="editCargo">
+                            <option value="Gerente de Ventas">Gerente de Ventas</option>
+                            <option value="Ejecutivo de Ventas">Ejecutivo de Ventas</option>
+                            <option value="Jefe de Marketing">Jefe de Marketing</option>
+                            <option value="Diseñador Grafico">Diseñador Grafico</option>
+                            <option value="Analista Financiero">Analista Financiero</option>
+                            <option value="Contador">Contador</option>
+                            <option value="Operador de Planta">Operador de Planta</option>
+                            <option value="Coordinador de Logistica">Coordinador de Logistica</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Área visual del perfil.
+                     Contiene imágenes decorativas y el avatar del usuario. -->
+                <div class="bloque-visual-perfil">
+                    <img src="{{ url_for('static', filename='images/informacionContacto/botellaOriginal.png') }}"
+                        class="vaso-decorativo-fx" alt="Vaso Coca-Cola">
+
+                    <div class="marco-avatar-circular">
+                        <img src="{{ url_for('static', filename='images/informacionContacto/icon.png') }}" alt="Avatar">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Línea decorativa que separa el perfil de los datos personales. -->
+            <hr class="linea-separadora-soft">
+
+            <!-- Formulario principal donde se pueden actualizar
+                 los datos del usuario. -->
+            <form id="formUsuario" class="formulario-filas-anchas">
+
+                <!-- Campo para editar el correo electrónico. -->
+                <div class="fila-formulario">
+                    <div class="metadato-etiqueta">
+                        <img src="{{ url_for('static', filename='images/agendaContactos/gmail_icon.png') }}"
+                            alt="Correo">
+                        <label>Correo :</label>
+                    </div>
+                    <div class="modulo-input-expandido">
+                        <input type="email" id="correo" value="valeriacoreacarmona@gmail.com">
+                        <img src="{{ url_for('static', filename='images/informacionContacto/icon_editar.png') }}"
+                            class="lapiz-interior-input" alt="Editar">
+                    </div>
+                </div>
+
+                <!-- Campo para modificar el número telefónico. -->
+                <div class="fila-formulario">
+                    <div class="metadato-etiqueta">
+                        <img src="{{ url_for('static', filename='images/agendaContactos/llamada.png') }}"
+                            alt="Teléfono">
+                        <label>Teléfono :</label>
+                    </div>
+                    <div class="modulo-input-expandido">
+                        <input type="text" id="telefono" value="7683 - 7213">
+                        <img src="{{ url_for('static', filename='images/informacionContacto/icon_editar.png') }}"
+                            class="lapiz-interior-input" alt="Editar">
+                    </div>
+                </div>
+
+                <!-- Lista desplegable para seleccionar el departamento
+                     al que pertenece el usuario. -->
+                <div class="fila-formulario">
+                    <div class="metadato-etiqueta">
+                        <img src="{{ url_for('static', filename='images/detalleContacto/departamento.png') }}"
+                            alt="Departamento">
+                        <label>Departamento :</label>
+                    </div>
+                    <div class="modulo-input-expandido">
+                        <select id="departamento">
+                            <option value="Marketing" selected>Marketing</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Logistica">Logistica</option>
+                            <option value="Finanzas">Finanzas</option>
+                            <option value="Producción">Producción</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lista desplegable para seleccionar la sucursal
+                     donde trabaja el usuario. -->
+                <div class="fila-formulario">
+                    <div class="metadato-etiqueta">
+                        <img src="{{ url_for('static', filename='images/detalleContacto/sucursal.png') }}"
+                            alt="Sucursal">
+                        <label>Sucursal :</label>
+                    </div>
+                    <div class="modulo-input-expandido">
+                        <select id="sucursal">
+                            <option value="San José" selected>San José</option>
+                            <option value="Alajuela">Alajuela</option>
+                            <option value="Heredia">Heredia</option>
+                            <option value="Guanacaste">Guanacaste</option>
+                            <option value="Cartago">Cartago</option>
+                            <option value="Puntarenas">Puntarenas</option>
+                            <option value="Limón">Limón</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Campo que muestra la fecha de ingreso del usuario.
+                     Esta información es únicamente de lectura. -->
+                <div class="fila-formulario nodo-posicionamiento">
+                    <div class="metadato-etiqueta">
+                        <img src="{{ url_for('static', filename='images/detalleContacto/ingreso.png') }}" alt="Ingreso">
+                        <label>Ingreso :</label>
+                    </div>
+
+                    <div class="modulo-input-expandido alineacion-ingreso-decoracion">
+                        <input type="date" id="fechaIngreso" name="fecha_ingreso" readonly>
+
+                        <img src="{{ url_for('static', filename='images/informacionContacto/botellasCoca.png') }}"
+                            class="botellas-flotantes-derecha" alt="Botellas Coca-Cola">
+                    </div>
+                </div>
+
+                <!-- Área de acciones del formulario.
+                     Contiene el botón para guardar los cambios realizados. -->
+                <div class="barra-acciones-inferior">
+                    <button type="submit" class="btn-guardar-cambios-full">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Ventana modal de confirmación.
+         Se muestra antes de aplicar los cambios realizados por el usuario. -->
+    <div id="modalConfirmarActualizar" class="overlay-modal-sistema" style="display: none;">
+        <div class="caja-modal-alerta">
+            <div class="banner-modal-rojo">
+                <span class="emoji-alerta">⚠️</span>
+                <h2>Confirmar Actualización</h2>
+            </div>
+
+            <div class="contenido-modal-cuerpo">
+                <p>¿Desea realizar estos cambios?</p>
+
+                <div class="grupo-botones-modal">
+                    <button type="button" class="btn-modal-secundario"
+                        onclick="cerrarConfirmarActualizar()">Cancelar</button>
+
+                    <button type="button" id="btnAceptarActualizar" class="btn-modal-primario">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje visual de éxito que aparece cuando la actualización
+         se realiza correctamente. -->
+    <div id="alertaGuardado" class="overlay-exito-absoluto" style="display: none;">
+        <img src="{{ url_for('static', filename='images/agregarContactos/accion_completada.png') }}"
+            alt="Acción Completada">
+    </div>
+
+    <!-- Archivo JavaScript encargado de la lógica y funcionamiento
+         de la página de información de usuario. -->
+    <script src="{{ url_for('static', filename='js/script_informacionUsuario.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Detalle de Contacto - Coca-Cola</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detalleContacto.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/login/IconoPagina.png') }}" type="image/x-icon">
+    
+    <script src="{{ url_for('static', filename='js/script_detalleContacto.js') }}" defer></script>
+</head>
+
+<body class="detalle-page">
+
+    <!-- Contenedor principal que ocupa toda la pantalla
+         y contiene la información del contacto seleccionado. -->
+    <div class="pantalla-completa-container">
+
+        <!-- Encabezado de la página.
+             Incluye un botón para regresar a la agenda
+             y el título principal de la sección. -->
+        <header class="barra-superior">
+            <button class="btn-atras-rojo" onclick="window.location.href='/agenda'"><</button>
+
+            <div class="titulo-central">
+                <img src="{{ url_for('static', filename='images/agendaContactos/iconoCocaCola.png') }}" class="mini-vaso" alt="">
+                Detalle de Contacto
+                <img src="{{ url_for('static', filename='images/agendaContactos/iconoCocaCola.png') }}" class="mini-vaso" alt="">
+            </div>
+        </header>
+
+        <main class="bloque-contenido">
+            
+            <!-- Tarjeta principal donde se muestra la identidad
+                 del contacto junto con su cargo y fotografía. -->
+            <section class="tarjeta-presentacion">
+                <div class="texto-usuario">
+                    <h1 class="nombre-principal">{{ contacto.nombre }} {{ contacto.apellido }}</h1>
+                    <p class="cargo-subtitulo">{{ contacto.cargo }}</p>
+                </div>
+
+                <div class="avatar-circulo">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/icon.png') }}" alt="Usuario">
+                </div>
+            </section>
+
+            <!-- Línea decorativa para separar las secciones. -->
+            <hr class="linea-separadora">
+
+            <!-- Sección donde se muestran todos los datos
+                 registrados del contacto. -->
+            <section class="lista-detalles">
+
+                <!-- Información del correo electrónico. -->
+                <div class="fila-detalle">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/correo.png') }}" class="icono-param">
+                    <span class="label-rojo">Correo :</span>
+                    <span class="valor-dato sublinea-link">{{ contacto.correo }}</span>
+                </div>
+
+                <!-- Información del número telefónico. -->
+                <div class="fila-detalle">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/telefono.png') }}" class="icono-param">
+                    <span class="label-rojo">Teléfono :</span>
+                    <span class="valor-dato">{{ contacto.telefono }}</span>
+                </div>
+
+                <!-- Departamento al que pertenece el contacto. -->
+                <div class="fila-detalle">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/departamento.png') }}" class="icono-param">
+                    <span class="label-rojo">Departamento :</span>
+                    <span class="valor-dato">{{ contacto.departamento }}</span>
+                </div>
+
+                <!-- Sucursal donde trabaja el contacto. -->
+                <div class="fila-detalle">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/sucursal.png') }}" class="icono-param">
+                    <span class="label-rojo">Sucursal :</span>
+                    <span class="valor-dato">{{ contacto.sucursal }}</span>
+                </div>
+
+                <!-- Fecha de ingreso del contacto a la empresa. -->
+                <div class="fila-detalle">
+                    <img src="{{ url_for('static', filename='images/detalleContacto/ingreso.png') }}" class="icono-param">
+                    <span class="label-rojo">Ingreso :</span>
+                    <span class="valor-dato">{{ contacto.fecha_ingreso }}</span>
+                </div>
+
+            </section> 
+
+            <!-- Área de acciones disponibles para el contacto.
+                 Permite editar o eliminar el registro seleccionado. -->
+            <footer class="zona-botones-accion">
+
+                <button type="button" class="btn-footer-accion btn-modificar"
+                    onclick="invocarEditar('{{ contacto.correo }}')">
+                    ✏️ Editar Información
+                </button>
+
+                <button type="button" class="btn-footer-accion btn-borrar"
+                    onclick="invocarEliminar('{{ contacto.correo }}')">
+                    🗑️ Eliminar Registro
+                </button>
+
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📗 Reporte General - Coca-Cola 💕</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reporte.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/login/IconoPagina.png') }}" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Encabezado principal del reporte.
+         Contiene un botón para regresar a la agenda
+         y el título principal de la página. -->
+    <header class="main-header">
+        <button class="btn-regresar" onclick="window.location.href='/agenda';" style="cursor: pointer;">&lt;</button>
+        <h1>REPORTE GENERAL</h1>
+    </header>
+
+    <!-- Contenedor principal donde se muestra toda la información estadística. -->
+    <main class="container">
+        <div class="report-card">
+            
+            <!-- Banner principal que muestra la cantidad total de contactos registrados. -->
+            <div class="total-contacts-banner">
+                <div class="banner-label">
+                    <img src="{{ url_for('static', filename='images/agendaContactos/icon_agenda.png') }}" alt="Icono Total" class="img-icon-banner">
+                    <strong>Total de Contactos</strong>
+                </div>
+                <div class="banner-badge">{{ total }}</div>
+            </div>
+
+            <!-- Distribución de las diferentes secciones del reporte. -->
+            <div class="report-grid">
+                
+                <!-- Sección que muestra la cantidad de contactos por departamento. -->
+                <div class="grid-section">
+                    <div class="section-header">
+                        <img src="{{ url_for('static', filename='images/detalleContacto/departamento.png') }}" alt="Icono Depto" class="img-icon-header">
+                        <h3>Departamentos</h3>
+                    </div>
+                    <ul class="stats-list">
+                        <li><span>Ventas</span> <span class="badge">{{ ventas }}</span></li>
+                        <li><span>Marketing</span> <span class="badge">{{ marketing }}</span></li>
+                        <li><span>Finanzas</span> <span class="badge">{{ finanzas }}</span></li>
+                        <li><span>Logística</span> <span class="badge">{{ logistica }}</span></li>
+                        <li><span>Producción</span> <span class="badge">{{ produccion }}</span></li>
+                    </ul>
+                </div>
+
+                <!-- Sección que presenta la cantidad de contactos registrados
+                     en cada sucursal de la empresa. -->
+                <div class="grid-section">
+                    <div class="section-header">
+                        <img src="{{ url_for('static', filename='images/detalleContacto/sucursal.png') }}" alt="Icono Sucursales" class="img-icon-header">
+                        <h3>Sucursales</h3>
+                    </div>
+                    <ul class="stats-list scrollable-list">
+                        <li><span>San José</span> <span class="badge">{{ sanjose }}</span></li>
+                        <li><span>Alajuela</span> <span class="badge">{{ alajuela }}</span></li>
+                        <li><span>Heredia</span> <span class="badge">{{ heredia }}</span></li>
+                        <li><span>Cartago</span> <span class="badge">{{ cartago }}</span></li>
+                        <li><span>Puntarenas</span> <span class="badge">{{ puntarenas }}</span></li>
+                        <li><span>Limón</span> <span class="badge">{{ limon }}</span></li>
+                        <li><span>Guanacaste</span> <span class="badge">{{ guanacaste }}</span></li>
+                    </ul>
+                </div>
+
+                <!-- Sección destinada a mostrar la cantidad de contactos
+                     marcados como favoritos o destacados. -->
+                <div class="grid-section">
+                    <div class="section-header">
+                        <img src="{{ url_for('static', filename='images/agendaContactos/botellaCoca.png') }}" alt="Icono Favoritos" class="img-icon-header">
+                        <h3>Favoritos</h3>
+                    </div>
+                    <div class="fav-container">
+                        <p class="fav-text">Contactos destacados en la organización</p>
+                        <div class="fav-big-badge">{{ favoritos }}</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

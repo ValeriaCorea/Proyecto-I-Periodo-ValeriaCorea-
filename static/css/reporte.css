@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header superior rojo institucional */
+.main-header {
+    background: linear-gradient(180deg, #b30000 0%, #800000 100%);
+    color: #ffffff;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.main-header h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Botón Regresar con cursor pointer garantizado */
+.btn-regresar {
+    position: absolute;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-regresar:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Tarjeta blanca con bordes curvos que ocupa el espacio ordenadamente */
+.report-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 1050px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0000009d;
+    padding: 35px;
+}
+
+/* Estilo del banner superior horizontal */
+.total-contacts-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 15px 25px;
+    margin-bottom: 30px;
+}
+
+.banner-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    color: #e60000;
+}
+
+/* Tamaño de la imagen dentro del banner superior */
+.img-icon-banner {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.banner-badge {
+    background: #ff4d4d;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 8px;
+}
+
+/* Configuración de grilla simétrica para las 3 tarjetas */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.grid-section {
+    background: #ffffff;
+    border: 1px solid #e8eef3;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+/* Encabezado interno de cada una de las 3 tarjetas */
+.section-header {
+    background: #e60000;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Tamaño de las imágenes en las cabeceras internas */
+.img-icon-header {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.section-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.stats-list {
+    list-style: none;
+}
+
+.stats-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px;
+    color: #555555;
+    font-size: 15px;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.stats-list li:last-child {
+    border-bottom: none;
+}
+
+/* Cuadros grises que contienen los números de conteo */
+.badge {
+    background: #f4f6f9;
+    color: #333333;
+    border: 1px solid #dcdfe6;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Barra de desplazamiento elegante para las sucursales si es una lista larga */
+.scrollable-list {
+    max-height: 255px;
+    overflow-y: auto;
+}
+
+/* Contenedor centralizado para la vista de Favoritos */
+.fav-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 75%;
+    text-align: center;
+}
+
+.fav-text {
+    font-size: 13px;
+    color: #8c96a3;
+    margin-bottom: 15px;
+}
+
+.fav-big-badge {
+    background: #fff8e1;
+    color: hsl(22, 87%, 18%);
+    border: 2px solid hsl(17, 82%, 30%);
+    font-size: 36px;
+    font-weight: bold;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(255, 179, 0, 0.1);
+}
